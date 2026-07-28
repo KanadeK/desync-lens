@@ -1,0 +1,36 @@
+{
+  "format": "desync-lens/demo-manifest@1",
+  "generatedAt": "2026-07-28T00:00:00.000Z",
+  "seed": 404,
+  "firstDivergenceTick": 3,
+  "retainedTicks": [
+    0,
+    3
+  ],
+  "files": {
+    "baseline": {
+      "file": "baseline.replay.json",
+      "sha256": "sha256:45f2a29274a9db5b205c94f231fb5f95612569c181081c7210c23b76ea5e102f"
+    },
+    "candidate": {
+      "file": "candidate.replay.json",
+      "sha256": "sha256:4d7685afeb9aa67b3be14315b443774dc0edaf0b48ffefca366a18221da11dd4"
+    },
+    "comparison": {
+      "file": "comparison.json",
+      "sha256": "sha256:421832dd6d37b83faa2de0de415affce331380f8a357e655efee9c715f692095"
+    },
+    "minimized": {
+      "file": "minimized-inputs.json",
+      "sha256": "sha256:744bbd0f32ad4fc1432bf1db320dba029f2eb95bf807e6dc93d8861a27e31e95"
+    },
+    "report": {
+      "file": "report.html",
+      "sha256": "sha256:c98b7b4f6cc2d1138cf5311aa36c9a67b3f282d49645288e7451fbdfada59e5a"
+    },
+    "index": {
+      "file": "index.html",
+      "sha256": "sha256:c98b7b4f6cc2d1138cf5311aa36c9a67b3f282d49645288e7451fbdfada59e5a"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "ignore": [
+    "/state/debug/**",
+    "/events/*/wallClock"
+  ],
+  "numericTolerance": {
+    "absolute": 0.000001,
+    "relative": 0
+  },
+  "tolerances": [
+    {
+      "path": "/state/entities/*/position/*",
+      "absolute": 0.0001,
+      "relative": 0.000001
+    }
+  ],
+  "maxDiffsPerScope": 100,
+  "maxDivergentTicks": 100
+}

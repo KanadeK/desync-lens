@@ -1,0 +1,147 @@
+{
+  "format": "desync-lens/minimization@1",
+  "seed": 404,
+  "originalActiveTicks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    17,
+    18
+  ],
+  "retainedTicks": [
+    0,
+    3
+  ],
+  "removedTicks": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    17,
+    18
+  ],
+  "attempts": 16,
+  "oneMinimal": true,
+  "inputs": [
+    {
+      "fire": true,
+      "thrust": 1,
+      "turn": 0
+    },
+    {
+      "fire": false,
+      "thrust": 0,
+      "turn": 0
+    },
+    {
+      "fire": false,
+      "thrust": 0,
+      "turn": 0
+    },
+    {
+      "fire": true,
+      "thrust": 0,
+      "turn": 0
+    },
+    {
+      "fire": false,
+      "thrust": 0,
+      "turn": 0
+    },
+    {
+      "fire": false,
+      "thrust": 0,
+      "turn": 0
+    },
+    {
+      "fire": false,
+      "thrust": 0,
+      "turn": 0
+    },
+    {
+      "fire": false,
+      "thrust": 0,
+      "turn": 0
+    },
+    {
+      "fire": false,
+      "thrust": 0,
+      "turn": 0
+    },
+    {
+      "fire": false,
+      "thrust": 0,
+      "turn": 0
+    },
+    {
+      "fire": false,
+      "thrust": 0,
+      "turn": 0
+    },
+    {
+      "fire": false,
+      "thrust": 0,
+      "turn": 0
+    },
+    {
+      "fire": false,
+      "thrust": 0,
+      "turn": 0
+    },
+    {
+      "fire": false,
+      "thrust": 0,
+      "turn": 0
+    },
+    {
+      "fire": false,
+      "thrust": 0,
+      "turn": 0
+    },
+    {
+      "fire": false,
+      "thrust": 0,
+      "turn": 0
+    },
+    {
+      "fire": false,
+      "thrust": 0,
+      "turn": 0
+    },
+    {
+      "fire": false,
+      "thrust": 0,
+      "turn": 0
+    },
+    {
+      "fire": false,
+      "thrust": 0,
+      "turn": 0
+    },
+    {
+      "fire": false,
+      "thrust": 0,
+      "turn": 0
+    }
+  ],
+  "firstDivergenceTick": 3
+}

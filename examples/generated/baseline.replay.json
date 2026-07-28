@@ -1,0 +1,754 @@
+{
+  "finalHash": "sha256:f828d895f50e295a5b5847368677e4950571a58aa005c433300ab1e030a59473",
+  "format": "desync-lens/replay@1",
+  "frames": [
+    {
+      "events": [
+        {
+          "shotId": "shot-0",
+          "type": "shot-fired"
+        }
+      ],
+      "hash": "sha256:9f2e1b39764ee6b4fbda4f38c7d1685bc8cc4aa2889a5065f66bfdf0bbdd1941",
+      "input": {
+        "fire": true,
+        "thrust": 1,
+        "turn": 0
+      },
+      "previousHash": "sha256:449354c291169afb364c83d2ea122a38c8a6fb1309a1b285aa92b388635a97b0",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 3,
+          "heading": 0,
+          "shotsFired": 1,
+          "speed": 0.155,
+          "x": 0.155,
+          "y": 0
+        },
+        "shots": [
+          {
+            "heading": 0,
+            "id": "shot-0",
+            "life": 7,
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "tick": 0
+      },
+      "tick": 0
+    },
+    {
+      "events": [],
+      "hash": "sha256:41659c907160f302ce43f43dd46213174ef66f55a1943cef080e9df6b977d7b5",
+      "input": {
+        "fire": false,
+        "thrust": 1,
+        "turn": 0
+      },
+      "previousHash": "sha256:9f2e1b39764ee6b4fbda4f38c7d1685bc8cc4aa2889a5065f66bfdf0bbdd1941",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 2,
+          "heading": 0,
+          "shotsFired": 1,
+          "speed": 0.30999999999999994,
+          "x": 0.46499999999999997,
+          "y": 0
+        },
+        "shots": [
+          {
+            "heading": 0,
+            "id": "shot-0",
+            "life": 6,
+            "x": 6,
+            "y": 0
+          }
+        ],
+        "tick": 1
+      },
+      "tick": 1
+    },
+    {
+      "events": [],
+      "hash": "sha256:cfb43c56052f36ef16acc7341feb30140e6fed25b54e64f7c1134987eb39e257",
+      "input": {
+        "fire": false,
+        "thrust": 0,
+        "turn": 1
+      },
+      "previousHash": "sha256:41659c907160f302ce43f43dd46213174ef66f55a1943cef080e9df6b977d7b5",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 1,
+          "heading": 0.12,
+          "shotsFired": 1,
+          "speed": 0.2849999999999999,
+          "x": 0.7479504612183518,
+          "y": 0.03411797907734201
+        },
+        "shots": [
+          {
+            "heading": 0,
+            "id": "shot-0",
+            "life": 5,
+            "x": 9,
+            "y": 0
+          }
+        ],
+        "tick": 2
+      },
+      "tick": 2
+    },
+    {
+      "events": [
+        {
+          "shotId": "shot-1",
+          "type": "shot-fired"
+        }
+      ],
+      "hash": "sha256:62cd19a07d0ae47ad227d616658fc461c2772c6419c52a52bf72ee29b1cbd87b",
+      "input": {
+        "fire": true,
+        "thrust": 0,
+        "turn": 0
+      },
+      "previousHash": "sha256:cfb43c56052f36ef16acc7341feb30140e6fed25b54e64f7c1134987eb39e257",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 3,
+          "heading": 0.12,
+          "shotsFired": 2,
+          "speed": 0.2599999999999999,
+          "x": 1.006080706540357,
+          "y": 0.06524315297246103
+        },
+        "shots": [
+          {
+            "heading": 0,
+            "id": "shot-0",
+            "life": 4,
+            "x": 12,
+            "y": 0
+          },
+          {
+            "heading": 0.12,
+            "id": "shot-1",
+            "life": 7,
+            "x": 3.7263763687799507,
+            "y": 0.3932546009441001
+          }
+        ],
+        "tick": 3
+      },
+      "tick": 3
+    },
+    {
+      "events": [],
+      "hash": "sha256:56e784880a2499419f5cb5145a4e54a1c13698866360f862823297226fcd0b24",
+      "input": {
+        "fire": false,
+        "thrust": 1,
+        "turn": -1
+      },
+      "previousHash": "sha256:62cd19a07d0ae47ad227d616658fc461c2772c6419c52a52bf72ee29b1cbd87b",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 2,
+          "heading": 0,
+          "shotsFired": 2,
+          "speed": 0.41499999999999987,
+          "x": 1.4210807065403568,
+          "y": 0.06524315297246103
+        },
+        "shots": [
+          {
+            "heading": 0,
+            "id": "shot-0",
+            "life": 3,
+            "x": 15,
+            "y": 0
+          },
+          {
+            "heading": 0.12,
+            "id": "shot-1",
+            "life": 6,
+            "x": 6.70480227634155,
+            "y": 0.7523912228108582
+          }
+        ],
+        "tick": 4
+      },
+      "tick": 4
+    },
+    {
+      "events": [],
+      "hash": "sha256:6520e8eb4b930f09b770bd6c26050b58e86cf7b278e08ad2c4a2e2b77799873a",
+      "input": {
+        "fire": false,
+        "thrust": 1,
+        "turn": 0
+      },
+      "previousHash": "sha256:56e784880a2499419f5cb5145a4e54a1c13698866360f862823297226fcd0b24",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 1,
+          "heading": 0,
+          "shotsFired": 2,
+          "speed": 0.5699999999999998,
+          "x": 1.9910807065403566,
+          "y": 0.06524315297246103
+        },
+        "shots": [
+          {
+            "heading": 0,
+            "id": "shot-0",
+            "life": 2,
+            "x": 18,
+            "y": 0
+          },
+          {
+            "heading": 0.12,
+            "id": "shot-1",
+            "life": 5,
+            "x": 9.683228183903148,
+            "y": 1.1115278446776165
+          }
+        ],
+        "tick": 5
+      },
+      "tick": 5
+    },
+    {
+      "events": [],
+      "hash": "sha256:a09bfb5c3425b831b1dcd7ebbc77322335c18efd50642589b60d6315ea1bb5d2",
+      "input": {
+        "fire": false,
+        "thrust": 0,
+        "turn": 0
+      },
+      "previousHash": "sha256:6520e8eb4b930f09b770bd6c26050b58e86cf7b278e08ad2c4a2e2b77799873a",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 0,
+          "heading": 0,
+          "shotsFired": 2,
+          "speed": 0.5449999999999998,
+          "x": 2.5360807065403566,
+          "y": 0.06524315297246103
+        },
+        "shots": [
+          {
+            "heading": 0,
+            "id": "shot-0",
+            "life": 1,
+            "x": 21,
+            "y": 0
+          },
+          {
+            "heading": 0.12,
+            "id": "shot-1",
+            "life": 4,
+            "x": 12.661654091464747,
+            "y": 1.4706644665443744
+          }
+        ],
+        "tick": 6
+      },
+      "tick": 6
+    },
+    {
+      "events": [],
+      "hash": "sha256:4067e5e809713fec57f6f700d4a8261008de0848d768e93822ed740151cd6536",
+      "input": {
+        "fire": false,
+        "thrust": 0,
+        "turn": 1
+      },
+      "previousHash": "sha256:a09bfb5c3425b831b1dcd7ebbc77322335c18efd50642589b60d6315ea1bb5d2",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 0,
+          "heading": 0.12,
+          "shotsFired": 2,
+          "speed": 0.5199999999999998,
+          "x": 3.052341197184367,
+          "y": 0.12749350076269908
+        },
+        "shots": [
+          {
+            "heading": 0.12,
+            "id": "shot-1",
+            "life": 3,
+            "x": 15.640079999026346,
+            "y": 1.8298010884111324
+          }
+        ],
+        "tick": 7
+      },
+      "tick": 7
+    },
+    {
+      "events": [],
+      "hash": "sha256:734af3c618c74ef8e3400dba634f2fe31c782cdf10aa09ef947cad08d28bf7a0",
+      "input": {
+        "fire": false,
+        "thrust": 1,
+        "turn": 0
+      },
+      "previousHash": "sha256:4067e5e809713fec57f6f700d4a8261008de0848d768e93822ed740151cd6536",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 0,
+          "heading": 0.12,
+          "shotsFired": 2,
+          "speed": 0.6749999999999997,
+          "x": 3.722487026385726,
+          "y": 0.2082992406827196
+        },
+        "shots": [
+          {
+            "heading": 0.12,
+            "id": "shot-1",
+            "life": 2,
+            "x": 18.618505906587945,
+            "y": 2.1889377102778904
+          }
+        ],
+        "tick": 8
+      },
+      "tick": 8
+    },
+    {
+      "events": [],
+      "hash": "sha256:f66accf532cd5de23edd2fa24701e0fd16b27c010785862413567a3f150bef4e",
+      "input": {
+        "fire": false,
+        "thrust": 0,
+        "turn": -1
+      },
+      "previousHash": "sha256:734af3c618c74ef8e3400dba634f2fe31c782cdf10aa09ef947cad08d28bf7a0",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 0,
+          "heading": 0,
+          "shotsFired": 2,
+          "speed": 0.6499999999999997,
+          "x": 4.372487026385726,
+          "y": 0.2082992406827196
+        },
+        "shots": [
+          {
+            "heading": 0.12,
+            "id": "shot-1",
+            "life": 1,
+            "x": 21.596931814149542,
+            "y": 2.5480743321446484
+          }
+        ],
+        "tick": 9
+      },
+      "tick": 9
+    },
+    {
+      "events": [],
+      "hash": "sha256:4a509ec413cdcd7cb38b6649e6927b323fd83a3fb4bbe325d59dd93f32df7571",
+      "input": {
+        "fire": false,
+        "thrust": 1,
+        "turn": 0
+      },
+      "previousHash": "sha256:f66accf532cd5de23edd2fa24701e0fd16b27c010785862413567a3f150bef4e",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 0,
+          "heading": 0,
+          "shotsFired": 2,
+          "speed": 0.8049999999999996,
+          "x": 5.177487026385726,
+          "y": 0.2082992406827196
+        },
+        "shots": [],
+        "tick": 10
+      },
+      "tick": 10
+    },
+    {
+      "events": [],
+      "hash": "sha256:b1baadbf30ef8b39f24f54a9c79e75abf561d6e45121f48b93d36ef0c7ebd1b9",
+      "input": {
+        "fire": false,
+        "thrust": 0,
+        "turn": 0
+      },
+      "previousHash": "sha256:4a509ec413cdcd7cb38b6649e6927b323fd83a3fb4bbe325d59dd93f32df7571",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 0,
+          "heading": 0,
+          "shotsFired": 2,
+          "speed": 0.7799999999999996,
+          "x": 5.957487026385725,
+          "y": 0.2082992406827196
+        },
+        "shots": [],
+        "tick": 11
+      },
+      "tick": 11
+    },
+    {
+      "events": [],
+      "hash": "sha256:327ee8a9ab64c26336c9004a87736778904a67471b7d4e5302d6465c51f46daf",
+      "input": {
+        "fire": false,
+        "thrust": 0,
+        "turn": 1
+      },
+      "previousHash": "sha256:b1baadbf30ef8b39f24f54a9c79e75abf561d6e45121f48b93d36ef0c7ebd1b9",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 0,
+          "heading": 0.12,
+          "shotsFired": 2,
+          "speed": 0.7549999999999996,
+          "x": 6.707057546455394,
+          "y": 0.29868195718585366
+        },
+        "shots": [],
+        "tick": 12
+      },
+      "tick": 12
+    },
+    {
+      "events": [],
+      "hash": "sha256:b322f26110aa2dcad311f9491496310f92e80806357035bded3b11615347e41a",
+      "input": {
+        "fire": false,
+        "thrust": 1,
+        "turn": 0
+      },
+      "previousHash": "sha256:327ee8a9ab64c26336c9004a87736778904a67471b7d4e5302d6465c51f46daf",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 0,
+          "heading": 0.12,
+          "shotsFired": 2,
+          "speed": 0.9099999999999996,
+          "x": 7.610513405082411,
+          "y": 0.40762006581877025
+        },
+        "shots": [],
+        "tick": 13
+      },
+      "tick": 13
+    },
+    {
+      "events": [],
+      "hash": "sha256:f41547f4ca267f5839061be60c3d26d18741c4a099b9b117a00e80e0115eacaf",
+      "input": {
+        "fire": false,
+        "thrust": 1,
+        "turn": 0
+      },
+      "previousHash": "sha256:b322f26110aa2dcad311f9491496310f92e80806357035bded3b11615347e41a",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 0,
+          "heading": 0.12,
+          "shotsFired": 2,
+          "speed": 1.0649999999999997,
+          "x": 8.667854602266779,
+          "y": 0.5351135665814694
+        },
+        "shots": [],
+        "tick": 14
+      },
+      "tick": 14
+    },
+    {
+      "events": [],
+      "hash": "sha256:974eb1673bc0fc767b13ad92861427e505959563d3449e169896263aee965db8",
+      "input": {
+        "fire": false,
+        "thrust": 0,
+        "turn": -1
+      },
+      "previousHash": "sha256:f41547f4ca267f5839061be60c3d26d18741c4a099b9b117a00e80e0115eacaf",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 0,
+          "heading": 0,
+          "shotsFired": 2,
+          "speed": 1.0399999999999998,
+          "x": 9.707854602266778,
+          "y": 0.5351135665814694
+        },
+        "shots": [],
+        "tick": 15
+      },
+      "tick": 15
+    },
+    {
+      "events": [],
+      "hash": "sha256:6cb47ba67338d61e7b07c7d81f6ac7ae687d05f9943939c7d86bcc68a59c76c1",
+      "input": {
+        "fire": false,
+        "thrust": 0,
+        "turn": 0
+      },
+      "previousHash": "sha256:974eb1673bc0fc767b13ad92861427e505959563d3449e169896263aee965db8",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 0,
+          "heading": 0,
+          "shotsFired": 2,
+          "speed": 1.015,
+          "x": 10.722854602266779,
+          "y": 0.5351135665814694
+        },
+        "shots": [],
+        "tick": 16
+      },
+      "tick": 16
+    },
+    {
+      "events": [],
+      "hash": "sha256:150576b794266a2289bbcf565cd0bee671ae621a5b33e19a50dc172515f64bfd",
+      "input": {
+        "fire": false,
+        "thrust": 1,
+        "turn": 0
+      },
+      "previousHash": "sha256:6cb47ba67338d61e7b07c7d81f6ac7ae687d05f9943939c7d86bcc68a59c76c1",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 0,
+          "heading": 0,
+          "shotsFired": 2,
+          "speed": 1.17,
+          "x": 11.892854602266778,
+          "y": 0.5351135665814694
+        },
+        "shots": [],
+        "tick": 17
+      },
+      "tick": 17
+    },
+    {
+      "events": [],
+      "hash": "sha256:83c9e3de7c2b65d2be078e1fe30fe22bef0bf8d170ccad1cdb8260c790328b41",
+      "input": {
+        "fire": false,
+        "thrust": 0,
+        "turn": 1
+      },
+      "previousHash": "sha256:150576b794266a2289bbcf565cd0bee671ae621a5b33e19a50dc172515f64bfd",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 0,
+          "heading": 0.12,
+          "shotsFired": 2,
+          "speed": 1.145,
+          "x": 13.029620490319456,
+          "y": 0.672184043927282
+        },
+        "shots": [],
+        "tick": 18
+      },
+      "tick": 18
+    },
+    {
+      "events": [],
+      "hash": "sha256:f828d895f50e295a5b5847368677e4950571a58aa005c433300ab1e030a59473",
+      "input": {
+        "fire": false,
+        "thrust": 0,
+        "turn": 0
+      },
+      "previousHash": "sha256:83c9e3de7c2b65d2be078e1fe30fe22bef0bf8d170ccad1cdb8260c790328b41",
+      "state": {
+        "asteroid": {
+          "integrity": 3,
+          "radius": 1.4,
+          "x": 24,
+          "y": -3
+        },
+        "score": 0,
+        "ship": {
+          "cooldown": 0,
+          "heading": 0.12,
+          "shotsFired": 2,
+          "speed": 1.12,
+          "x": 14.141566162475787,
+          "y": 0.8062617160908717
+        },
+        "shots": [],
+        "tick": 19
+      },
+      "tick": 19
+    }
+  ],
+  "initial": {
+    "hash": "sha256:449354c291169afb364c83d2ea122a38c8a6fb1309a1b285aa92b388635a97b0",
+    "state": {
+      "asteroid": {
+        "integrity": 3,
+        "radius": 1.4,
+        "x": 24,
+        "y": -3
+      },
+      "score": 0,
+      "ship": {
+        "cooldown": 0,
+        "heading": 0,
+        "shotsFired": 0,
+        "speed": 0,
+        "x": 0,
+        "y": 0
+      },
+      "shots": [],
+      "tick": -1
+    }
+  },
+  "meta": {
+    "adapter": "asteroid-patrol/reference",
+    "adapterVersion": "1.0.0",
+    "createdAt": "2026-07-28T00:00:00.000Z",
+    "name": "asteroid-patrol-seed-404",
+    "scenario": "Fire again on the exact tick the weapon cooldown expires",
+    "seed": 404
+  }
+}

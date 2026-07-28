@@ -1,0 +1,39 @@
+name: Desync Lens
+description: Compare deterministic game replays, locate the first desync, and publish an HTML forensic report.
+author: KanadeK
+branding:
+  icon: crosshair
+  color: blue
+inputs:
+  baseline:
+    description: Path to the trusted replay JSON.
+    required: true
+  candidate:
+    description: Path to the candidate replay JSON.
+    required: true
+  config:
+    description: Optional comparison config JSON.
+    required: false
+  report:
+    description: HTML report output path.
+    required: false
+    default: desync-lens-report.html
+  json-report:
+    description: Optional JSON comparison output path.
+    required: false
+  fail-on-desync:
+    description: Return a failing exit code when the replays diverge.
+    required: false
+    default: "true"
+outputs:
+  match:
+    description: "true" when all compared replay data matches.
+  first-divergence-tick:
+    description: First divergent tick, or empty when synchronized.
+  difference-count:
+    description: Number of visible differences under the comparison policy.
+  report:
+    description: Absolute path to the generated HTML report.
+runs:
+  using: node20
+  main: src/action.js

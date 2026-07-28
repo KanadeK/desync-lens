@@ -1,0 +1,1313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Desync Lens Demo · Asteroid Patrol</title>
+  <style>
+    :root {
+      --ink: #e8eef7;
+      --muted: #8491a5;
+      --panel: rgba(19, 26, 38, 0.82);
+      --panel-strong: #151e2d;
+      --line: rgba(143, 168, 202, 0.16);
+      --cyan: #4de3ff;
+      --lime: #9bf57d;
+      --amber: #ffcc66;
+      --red: #ff627c;
+      --purple: #ba8cff;
+      --blue: #6ea8ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% -8%, rgba(66, 214, 255, 0.16), transparent 31rem),
+        radial-gradient(circle at 92% 13%, rgba(186, 140, 255, 0.12), transparent 27rem),
+        #080d15;
+      font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body::before {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+      opacity: 0.22;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(to bottom, #000, transparent 80%);
+    }
+    a { color: inherit; }
+    code, pre {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    .shell {
+      position: relative;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 72px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 750;
+      letter-spacing: .01em;
+    }
+    .lens-mark {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 22px rgba(77, 227, 255, .32), inset 0 0 12px rgba(77, 227, 255, .15);
+    }
+    .lens-mark::after {
+      position: absolute;
+      right: -8px;
+      bottom: -5px;
+      width: 13px;
+      height: 3px;
+      content: "";
+      border-radius: 2px;
+      background: var(--cyan);
+      transform: rotate(45deg);
+    }
+    .provenance {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .hero {
+      overflow: hidden;
+      position: relative;
+      padding: clamp(25px, 5vw, 54px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(24, 35, 51, .96), rgba(13, 20, 31, .9));
+      box-shadow: 0 30px 90px rgba(0,0,0,.28);
+    }
+    .hero::after {
+      position: absolute;
+      top: -180px;
+      right: -130px;
+      width: 420px;
+      height: 420px;
+      content: "";
+      border: 1px solid rgba(77, 227, 255, .16);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 48px rgba(77, 227, 255, .025),
+        0 0 0 96px rgba(77, 227, 255, .018);
+    }
+    .eyebrow {
+      margin: 0 0 13px;
+      color: var(--cyan);
+      font: 700 12px/1.2 "SFMono-Regular", Consolas, monospace;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 790px;
+      margin: 0;
+      font-size: clamp(34px, 6vw, 67px);
+      font-weight: 760;
+      line-height: .98;
+      letter-spacing: -.045em;
+    }
+    .hero-copy {
+      max-width: 720px;
+      margin: 22px 0 0;
+      color: #b8c3d2;
+      font-size: clamp(16px, 2.1vw, 20px);
+    }
+    .status-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 30px;
+      padding: 9px 13px;
+      border: 1px solid;
+      border-radius: 999px;
+      font: 800 12px/1 "SFMono-Regular", Consolas, monospace;
+      letter-spacing: .12em;
+    }
+    .status-stamp.desync {
+      color: #ff8da0;
+      border-color: rgba(255, 98, 124, .35);
+      background: rgba(255, 98, 124, .09);
+    }
+    .status-stamp.match {
+      color: var(--lime);
+      border-color: rgba(155, 245, 125, .35);
+      background: rgba(155, 245, 125, .08);
+    }
+    .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 12px currentColor;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 14px 0 42px;
+    }
+    .metric, .panel {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+    }
+    .metric {
+      padding: 18px 20px;
+      border-radius: 15px;
+    }
+    .metric-label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .metric-value {
+      font: 750 25px/1.2 "SFMono-Regular", Consolas, monospace;
+    }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin: 42px 0 15px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-size: 23px;
+      letter-spacing: -.025em;
+    }
+    .section-heading p {
+      max-width: 650px;
+      margin: 0;
+      color: var(--muted);
+    }
+    .panel {
+      border-radius: 17px;
+    }
+    .diagnosis {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 22px;
+      padding: 24px;
+    }
+    .diagnosis-category {
+      color: var(--amber);
+      font: 700 13px/1.3 "SFMono-Regular", Consolas, monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .diagnosis p { margin: 0; color: #c7d0dd; }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      overflow: hidden;
+    }
+    .replay-card {
+      min-width: 0;
+      padding: 23px;
+      background: rgba(13, 20, 31, .68);
+    }
+    .replay-label {
+      color: var(--cyan);
+      font: 750 12px/1.2 "SFMono-Regular", Consolas, monospace;
+      letter-spacing: .15em;
+    }
+    .replay-card h3 {
+      overflow: hidden;
+      margin: 8px 0 18px;
+      font-size: 21px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .replay-meta {
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1fr);
+      gap: 8px 12px;
+      margin: 0;
+    }
+    .replay-meta dt { color: var(--muted); }
+    .replay-meta dd {
+      overflow: hidden;
+      margin: 0;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .timeline {
+      display: grid;
+      gap: 10px;
+    }
+    .tick-card {
+      display: grid;
+      grid-template-columns: 105px 1fr;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(16, 24, 36, .72);
+      scroll-margin-top: 18px;
+    }
+    .tick-card.first {
+      border-color: rgba(255, 98, 124, .4);
+      box-shadow: inset 3px 0 var(--red);
+    }
+    .tick-rail {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px;
+      border-right: 1px solid var(--line);
+    }
+    .tick-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 11px rgba(255, 98, 124, .75);
+    }
+    .tick-number {
+      color: #dce6f4;
+      font: 750 13px/1 "SFMono-Regular", Consolas, monospace;
+    }
+    .tick-body { min-width: 0; padding: 16px 18px; }
+    .tick-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .truncated { margin-left: 8px; color: var(--amber); font-size: 12px; }
+    .scope-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .scope, .kind {
+      display: inline-block;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font: 700 11px/1.2 "SFMono-Regular", Consolas, monospace;
+      text-transform: uppercase;
+    }
+    .scope-frame { color: var(--red); background: rgba(255, 98, 124, .12); }
+    .scope-input { color: var(--amber); background: rgba(255, 204, 102, .11); }
+    .scope-state { color: var(--cyan); background: rgba(77, 227, 255, .1); }
+    .scope-events { color: var(--purple); background: rgba(186, 140, 255, .12); }
+    .hash-pair {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .timeline-empty {
+      display: grid;
+      place-items: center;
+      min-height: 170px;
+      color: var(--lime);
+    }
+    .signal-orb {
+      width: 42px;
+      height: 42px;
+      border: 1px solid;
+      border-radius: 50%;
+      box-shadow: 0 0 34px currentColor, inset 0 0 22px currentColor;
+      opacity: .65;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .controls input, .controls select {
+      width: 100%;
+      padding: 11px 13px;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      outline: none;
+      background: #0d1521;
+      font: inherit;
+    }
+    .controls input:focus, .controls select:focus {
+      border-color: rgba(77, 227, 255, .55);
+      box-shadow: 0 0 0 3px rgba(77, 227, 255, .08);
+    }
+    .table-wrap {
+      overflow: auto;
+      max-height: 690px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding: 12px;
+      color: var(--muted);
+      background: #101824;
+      text-align: left;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    td {
+      max-width: 300px;
+      padding: 11px 12px;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+    }
+    td code { color: #cfe7ed; word-break: break-all; }
+    td pre {
+      overflow: auto;
+      max-height: 150px;
+      margin: 0;
+      color: #aeb9c8;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .tick-link { color: var(--cyan); font-family: monospace; text-decoration: none; }
+    .kind-changed, .kind-type { color: var(--amber); background: rgba(255, 204, 102, .1); }
+    .kind-added { color: var(--lime); background: rgba(155, 245, 125, .1); }
+    .kind-removed { color: var(--red); background: rgba(255, 98, 124, .1); }
+    .empty-row td { padding: 48px; color: var(--lime); text-align: center; }
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 0;
+    }
+    .policy-grid > div { min-width: 0; padding: 19px; }
+    .policy-grid > div + div { border-left: 1px solid var(--line); }
+    .policy-grid dt { color: var(--muted); font-size: 12px; }
+    .policy-grid dd { overflow-wrap: anywhere; margin: 6px 0 0; }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 42px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) {
+      .metrics { grid-template-columns: 1fr 1fr; }
+      .compare-grid, .diagnosis { grid-template-columns: 1fr; }
+      .replay-card + .replay-card { border-top: 1px solid var(--line); }
+      .policy-grid { grid-template-columns: 1fr 1fr; }
+      .policy-grid > div + div { border-left: 0; }
+      .tick-card { grid-template-columns: 84px 1fr; }
+      .tick-heading { align-items: flex-start; flex-direction: column; }
+      .scope-list { justify-content: flex-start; }
+      .controls { grid-template-columns: 1fr; }
+      .provenance { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="lens-mark" aria-hidden="true"></span> Desync Lens</div>
+      <div class="provenance">Deterministic fixture · seed 404</div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">Deterministic replay forensics</p>
+      <h1>Found the first crack in the timeline.</h1>
+      <p class="hero-copy">State and emitted events diverged together. Start with the shallowest changed state path at this tick.</p>
+      <div class="status-stamp desync"><span class="pulse"></span>DESYNC</div>
+    </section>
+
+    <section class="metrics" aria-label="Comparison summary">
+      <div class="metric">
+        <span class="metric-label">First divergence</span>
+        <span class="metric-value">3</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Divergent ticks</span>
+        <span class="metric-value">17</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Visible diffs</span>
+        <span class="metric-value">28</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Seed</span>
+        <span class="metric-value">404</span>
+      </div>
+    </section>
+
+    <div class="section-heading">
+      <div><p class="eyebrow">Evidence pair</p><h2>Replay identity</h2></div>
+    </div>
+    <section class="panel compare-grid">
+      <article class="replay-card">
+        <span class="replay-label">A · BASELINE</span>
+        <h3>asteroid-patrol-seed-404</h3>
+        <dl class="replay-meta">
+          <dt>Adapter</dt><dd>asteroid-patrol/reference</dd>
+          <dt>Frames</dt><dd>20</dd>
+          <dt>Final hash</dt><dd><code title="sha256:f828d895f50e295a5b5847368677e4950571a58aa005c433300ab1e030a59473">sha256:f828d895…0a59473</code></dd>
+        </dl>
+      </article>
+      <article class="replay-card">
+        <span class="replay-label">B · CANDIDATE</span>
+        <h3>asteroid-patrol-seed-404</h3>
+        <dl class="replay-meta">
+          <dt>Adapter</dt><dd>asteroid-patrol/cooldown-off-by-one</dd>
+          <dt>Frames</dt><dd>20</dd>
+          <dt>Final hash</dt><dd><code title="sha256:9a28285072b760d9c9df75fea7961cf5b37842115354adcc5e77755e2135ac75">sha256:9a282850…135ac75</code></dd>
+        </dl>
+      </article>
+    </section>
+
+    <div class="section-heading">
+      <div><p class="eyebrow">Triage</p><h2>Likely fault class</h2></div>
+    </div>
+    <section class="panel diagnosis">
+      <div class="diagnosis-category">mixed</div>
+      <p>State and emitted events diverged together. Start with the shallowest changed state path at this tick.</p>
+    </section>
+
+    <div class="section-heading">
+      <div><p class="eyebrow">Timeline</p><h2>Divergent ticks</h2></div>
+      <p>Hashes prove the captured payloads; path-level diffs explain how they separate.</p>
+    </div>
+    <section class="timeline">
+
+        <article class="tick-card first" id="tick-3">
+          <div class="tick-rail">
+            <span class="tick-dot"></span>
+            <span class="tick-number">T3</span>
+          </div>
+          <div class="tick-body">
+            <div class="tick-heading">
+              <div>
+                <strong>4 visible differences</strong>
+
+              </div>
+              <div class="scope-list"><span class="scope scope-state">state 3</span><span class="scope scope-events">events 1</span></div>
+            </div>
+            <div class="hash-pair">
+              <code title="sha256:62cd19a07d0ae47ad227d616658fc461c2772c6419c52a52bf72ee29b1cbd87b">A sha256:62cd19a0…1cbd87b</code>
+              <span>≠</span>
+              <code title="sha256:fc0260c6479309cf0743844247eb3607c1c0dae10a444f0bb85693bd66f03f39">B sha256:fc0260c6…6f03f39</code>
+            </div>
+          </div>
+        </article>
+        <article class="tick-card " id="tick-4">
+          <div class="tick-rail">
+            <span class="tick-dot"></span>
+            <span class="tick-number">T4</span>
+          </div>
+          <div class="tick-body">
+            <div class="tick-heading">
+              <div>
+                <strong>3 visible differences</strong>
+
+              </div>
+              <div class="scope-list"><span class="scope scope-state">state 3</span></div>
+            </div>
+            <div class="hash-pair">
+              <code title="sha256:56e784880a2499419f5cb5145a4e54a1c13698866360f862823297226fcd0b24">A sha256:56e78488…fcd0b24</code>
+              <span>≠</span>
+              <code title="sha256:e8c7e6a8b47d08605a66bcc097b040e8405bfe74f5ab47c3525fc3b35f2a614b">B sha256:e8c7e6a8…f2a614b</code>
+            </div>
+          </div>
+        </article>
+        <article class="tick-card " id="tick-5">
+          <div class="tick-rail">
+            <span class="tick-dot"></span>
+            <span class="tick-number">T5</span>
+          </div>
+          <div class="tick-body">
+            <div class="tick-heading">
+              <div>
+                <strong>3 visible differences</strong>
+
+              </div>
+              <div class="scope-list"><span class="scope scope-state">state 3</span></div>
+            </div>
+            <div class="hash-pair">
+              <code title="sha256:6520e8eb4b930f09b770bd6c26050b58e86cf7b278e08ad2c4a2e2b77799873a">A sha256:6520e8eb…799873a</code>
+              <span>≠</span>
+              <code title="sha256:4ff43c6e85e10cfeb74687b9206ec849e16c4b986eaa658819af6bd9fdfbf5ac">B sha256:4ff43c6e…dfbf5ac</code>
+            </div>
+          </div>
+        </article>
+        <article class="tick-card " id="tick-6">
+          <div class="tick-rail">
+            <span class="tick-dot"></span>
+            <span class="tick-number">T6</span>
+          </div>
+          <div class="tick-body">
+            <div class="tick-heading">
+              <div>
+                <strong>2 visible differences</strong>
+
+              </div>
+              <div class="scope-list"><span class="scope scope-state">state 2</span></div>
+            </div>
+            <div class="hash-pair">
+              <code title="sha256:a09bfb5c3425b831b1dcd7ebbc77322335c18efd50642589b60d6315ea1bb5d2">A sha256:a09bfb5c…a1bb5d2</code>
+              <span>≠</span>
+              <code title="sha256:c0fb895d2f9f44ebbc4c1e89c8fbb186a085e291f595903dd8ef016d5706d872">B sha256:c0fb895d…706d872</code>
+            </div>
+          </div>
+        </article>
+        <article class="tick-card " id="tick-7">
+          <div class="tick-rail">
+            <span class="tick-dot"></span>
+            <span class="tick-number">T7</span>
+          </div>
+          <div class="tick-body">
+            <div class="tick-heading">
+              <div>
+                <strong>2 visible differences</strong>
+
+              </div>
+              <div class="scope-list"><span class="scope scope-state">state 2</span></div>
+            </div>
+            <div class="hash-pair">
+              <code title="sha256:4067e5e809713fec57f6f700d4a8261008de0848d768e93822ed740151cd6536">A sha256:4067e5e8…1cd6536</code>
+              <span>≠</span>
+              <code title="sha256:cd82c6bcb32f226166686963c959895f26a8e8c3ffdbce293b4ce4949819f0ea">B sha256:cd82c6bc…819f0ea</code>
+            </div>
+          </div>
+        </article>
+        <article class="tick-card " id="tick-8">
+          <div class="tick-rail">
+            <span class="tick-dot"></span>
+            <span class="tick-number">T8</span>
+          </div>
+          <div class="tick-body">
+            <div class="tick-heading">
+              <div>
+                <strong>2 visible differences</strong>
+
+              </div>
+              <div class="scope-list"><span class="scope scope-state">state 2</span></div>
+            </div>
+            <div class="hash-pair">
+              <code title="sha256:734af3c618c74ef8e3400dba634f2fe31c782cdf10aa09ef947cad08d28bf7a0">A sha256:734af3c6…28bf7a0</code>
+              <span>≠</span>
+              <code title="sha256:3dd31268c947b5221ee75498e5c33312348cf00fdd0679df28ec7655c726f409">B sha256:3dd31268…726f409</code>
+            </div>
+          </div>
+        </article>
+        <article class="tick-card " id="tick-9">
+          <div class="tick-rail">
+            <span class="tick-dot"></span>
+            <span class="tick-number">T9</span>
+          </div>
+          <div class="tick-body">
+            <div class="tick-heading">
+              <div>
+                <strong>2 visible differences</strong>
+
+              </div>
+              <div class="scope-list"><span class="scope scope-state">state 2</span></div>
+            </div>
+            <div class="hash-pair">
+              <code title="sha256:f66accf532cd5de23edd2fa24701e0fd16b27c010785862413567a3f150bef4e">A sha256:f66accf5…50bef4e</code>
+              <span>≠</span>
+              <code title="sha256:a938a3e6f63876f9fcdf9c7a31160e01e3b8ed32d21aa8442eea4a377608c240">B sha256:a938a3e6…608c240</code>
+            </div>
+          </div>
+        </article>
+        <article class="tick-card " id="tick-10">
+          <div class="tick-rail">
+            <span class="tick-dot"></span>
+            <span class="tick-number">T10</span>
+          </div>
+          <div class="tick-body">
+            <div class="tick-heading">
+              <div>
+                <strong>1 visible difference</strong>
+
+              </div>
+              <div class="scope-list"><span class="scope scope-state">state 1</span></div>
+            </div>
+            <div class="hash-pair">
+              <code title="sha256:4a509ec413cdcd7cb38b6649e6927b323fd83a3fb4bbe325d59dd93f32df7571">A sha256:4a509ec4…2df7571</code>
+              <span>≠</span>
+              <code title="sha256:f0660e7ac4b91206d03245447a3f6a2dd8fda6c830754b70484386cbd8a6b7d4">B sha256:f0660e7a…8a6b7d4</code>
+            </div>
+          </div>
+        </article>
+        <article class="tick-card " id="tick-11">
+          <div class="tick-rail">
+            <span class="tick-dot"></span>
+            <span class="tick-number">T11</span>
+          </div>
+          <div class="tick-body">
+            <div class="tick-heading">
+              <div>
+                <strong>1 visible difference</strong>
+
+              </div>
+              <div class="scope-list"><span class="scope scope-state">state 1</span></div>
+            </div>
+            <div class="hash-pair">
+              <code title="sha256:b1baadbf30ef8b39f24f54a9c79e75abf561d6e45121f48b93d36ef0c7ebd1b9">A sha256:b1baadbf…7ebd1b9</code>
+              <span>≠</span>
+              <code title="sha256:c518f26e6924245fb79a2a56a48747e92c16a1ecc284f5e2a8d357f777557262">B sha256:c518f26e…7557262</code>
+            </div>
+          </div>
+        </article>
+        <article class="tick-card " id="tick-12">
+          <div class="tick-rail">
+            <span class="tick-dot"></span>
+            <span class="tick-number">T12</span>
+          </div>
+          <div class="tick-body">
+            <div class="tick-heading">
+              <div>
+                <strong>1 visible difference</strong>
+
+              </div>
+              <div class="scope-list"><span class="scope scope-state">state 1</span></div>
+            </div>
+            <div class="hash-pair">
+              <code title="sha256:327ee8a9ab64c26336c9004a87736778904a67471b7d4e5302d6465c51f46daf">A sha256:327ee8a9…1f46daf</code>
+              <span>≠</span>
+              <code title="sha256:3f41299cdcae8da08f208baa63a9b9dc16846b15d1a12ab7d8af08f7ecbd886a">B sha256:3f41299c…cbd886a</code>
+            </div>
+          </div>
+        </article>
+        <article class="tick-card " id="tick-13">
+          <div class="tick-rail">
+            <span class="tick-dot"></span>
+            <span class="tick-number">T13</span>
+          </div>
+          <div class="tick-body">
+            <div class="tick-heading">
+              <div>
+                <strong>1 visible difference</strong>
+
+              </div>
+              <div class="scope-list"><span class="scope scope-state">state 1</span></div>
+            </div>
+            <div class="hash-pair">
+              <code title="sha256:b322f26110aa2dcad311f9491496310f92e80806357035bded3b11615347e41a">A sha256:b322f261…347e41a</code>
+              <span>≠</span>
+              <code title="sha256:60dab53325b1d9e05cf752dc0c2af2bb435b58d21def04196156c9e0b773a604">B sha256:60dab533…773a604</code>
+            </div>
+          </div>
+        </article>
+        <article class="tick-card " id="tick-14">
+          <div class="tick-rail">
+            <span class="tick-dot"></span>
+            <span class="tick-number">T14</span>
+          </div>
+          <div class="tick-body">
+            <div class="tick-heading">
+              <div>
+                <strong>1 visible difference</strong>
+
+              </div>
+              <div class="scope-list"><span class="scope scope-state">state 1</span></div>
+            </div>
+            <div class="hash-pair">
+              <code title="sha256:f41547f4ca267f5839061be60c3d26d18741c4a099b9b117a00e80e0115eacaf">A sha256:f41547f4…15eacaf</code>
+              <span>≠</span>
+              <code title="sha256:48b00f1e8a39018c13a53a92c11ec4a246f42e1a943beb42b56a752df66364d5">B sha256:48b00f1e…66364d5</code>
+            </div>
+          </div>
+        </article>
+        <article class="tick-card " id="tick-15">
+          <div class="tick-rail">
+            <span class="tick-dot"></span>
+            <span class="tick-number">T15</span>
+          </div>
+          <div class="tick-body">
+            <div class="tick-heading">
+              <div>
+                <strong>1 visible difference</strong>
+
+              </div>
+              <div class="scope-list"><span class="scope scope-state">state 1</span></div>
+            </div>
+            <div class="hash-pair">
+              <code title="sha256:974eb1673bc0fc767b13ad92861427e505959563d3449e169896263aee965db8">A sha256:974eb167…e965db8</code>
+              <span>≠</span>
+              <code title="sha256:1537fc53500dfe729842154b0b788a9d26978de315b9ce8f69cc01725c26dc90">B sha256:1537fc53…c26dc90</code>
+            </div>
+          </div>
+        </article>
+        <article class="tick-card " id="tick-16">
+          <div class="tick-rail">
+            <span class="tick-dot"></span>
+            <span class="tick-number">T16</span>
+          </div>
+          <div class="tick-body">
+            <div class="tick-heading">
+              <div>
+                <strong>1 visible difference</strong>
+
+              </div>
+              <div class="scope-list"><span class="scope scope-state">state 1</span></div>
+            </div>
+            <div class="hash-pair">
+              <code title="sha256:6cb47ba67338d61e7b07c7d81f6ac7ae687d05f9943939c7d86bcc68a59c76c1">A sha256:6cb47ba6…59c76c1</code>
+              <span>≠</span>
+              <code title="sha256:c1994f342fc4482dba9808bc1617f4c366360a07fb4db21fa293e2ff9a10eab9">B sha256:c1994f34…a10eab9</code>
+            </div>
+          </div>
+        </article>
+        <article class="tick-card " id="tick-17">
+          <div class="tick-rail">
+            <span class="tick-dot"></span>
+            <span class="tick-number">T17</span>
+          </div>
+          <div class="tick-body">
+            <div class="tick-heading">
+              <div>
+                <strong>1 visible difference</strong>
+
+              </div>
+              <div class="scope-list"><span class="scope scope-state">state 1</span></div>
+            </div>
+            <div class="hash-pair">
+              <code title="sha256:150576b794266a2289bbcf565cd0bee671ae621a5b33e19a50dc172515f64bfd">A sha256:150576b7…5f64bfd</code>
+              <span>≠</span>
+              <code title="sha256:a2b2002d0cb2fec291717f0ddbd98b7a2a5ad44a234e2c80229b2b2b34b0ff6d">B sha256:a2b2002d…4b0ff6d</code>
+            </div>
+          </div>
+        </article>
+        <article class="tick-card " id="tick-18">
+          <div class="tick-rail">
+            <span class="tick-dot"></span>
+            <span class="tick-number">T18</span>
+          </div>
+          <div class="tick-body">
+            <div class="tick-heading">
+              <div>
+                <strong>1 visible difference</strong>
+
+              </div>
+              <div class="scope-list"><span class="scope scope-state">state 1</span></div>
+            </div>
+            <div class="hash-pair">
+              <code title="sha256:83c9e3de7c2b65d2be078e1fe30fe22bef0bf8d170ccad1cdb8260c790328b41">A sha256:83c9e3de…0328b41</code>
+              <span>≠</span>
+              <code title="sha256:8758cc3d747692a47bf8d88d9d84650f6dffaa6cf59acfc3ae9a7e4895b2c667">B sha256:8758cc3d…5b2c667</code>
+            </div>
+          </div>
+        </article>
+        <article class="tick-card " id="tick-19">
+          <div class="tick-rail">
+            <span class="tick-dot"></span>
+            <span class="tick-number">T19</span>
+          </div>
+          <div class="tick-body">
+            <div class="tick-heading">
+              <div>
+                <strong>1 visible difference</strong>
+
+              </div>
+              <div class="scope-list"><span class="scope scope-state">state 1</span></div>
+            </div>
+            <div class="hash-pair">
+              <code title="sha256:f828d895f50e295a5b5847368677e4950571a58aa005c433300ab1e030a59473">A sha256:f828d895…0a59473</code>
+              <span>≠</span>
+              <code title="sha256:9a28285072b760d9c9df75fea7961cf5b37842115354adcc5e77755e2135ac75">B sha256:9a282850…135ac75</code>
+            </div>
+          </div>
+        </article>
+    </section>
+
+    <div class="section-heading">
+      <div><p class="eyebrow">Path diff</p><h2>Changed values</h2></div>
+      <p>Search by JSON pointer, then narrow to inputs, state, events, or frame shape.</p>
+    </div>
+    <div class="controls">
+      <input id="path-filter" type="search" placeholder="Filter paths, kinds, or scopes…" aria-label="Filter differences">
+      <select id="scope-filter" aria-label="Filter by scope">
+        <option value="all">All scopes</option>
+        <option value="input">Input</option>
+        <option value="state">State</option>
+        <option value="events">Events</option>
+        <option value="frame">Frame</option>
+      </select>
+    </div>
+    <section class="panel table-wrap">
+      <table>
+        <thead>
+          <tr><th>Tick</th><th>Scope</th><th>JSON pointer</th><th>Kind</th><th>Baseline</th><th>Candidate</th></tr>
+        </thead>
+        <tbody id="diff-body">
+      <tr
+        data-diff-row
+        data-tick="3"
+        data-scope="state"
+        data-search="/state/ship/cooldown changed state"
+      >
+        <td><a class="tick-link" href="#tick-3">3</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/cooldown</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>3</pre></td>
+        <td><pre>0</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="3"
+        data-scope="state"
+        data-search="/state/ship/shotsfired changed state"
+      >
+        <td><a class="tick-link" href="#tick-3">3</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/shotsFired</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>2</pre></td>
+        <td><pre>1</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="3"
+        data-scope="state"
+        data-search="/state/shots/1 removed state"
+      >
+        <td><a class="tick-link" href="#tick-3">3</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/shots/1</code></td>
+        <td><span class="kind kind-removed">removed</span></td>
+        <td><pre>{
+  &quot;heading&quot;: 0.12,
+  &quot;id&quot;: &quot;shot-1&quot;,
+  &quot;life&quot;: 7,
+  &quot;x&quot;: 3.7263763687799507,
+  &quot;y&quot;: 0.3932546009441001
+}</pre></td>
+        <td><pre>—</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="3"
+        data-scope="events"
+        data-search="/events/0 removed events"
+      >
+        <td><a class="tick-link" href="#tick-3">3</a></td>
+        <td><span class="scope scope-events">events</span></td>
+        <td><code>/events/0</code></td>
+        <td><span class="kind kind-removed">removed</span></td>
+        <td><pre>{
+  &quot;shotId&quot;: &quot;shot-1&quot;,
+  &quot;type&quot;: &quot;shot-fired&quot;
+}</pre></td>
+        <td><pre>—</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="4"
+        data-scope="state"
+        data-search="/state/ship/cooldown changed state"
+      >
+        <td><a class="tick-link" href="#tick-4">4</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/cooldown</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>2</pre></td>
+        <td><pre>0</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="4"
+        data-scope="state"
+        data-search="/state/ship/shotsfired changed state"
+      >
+        <td><a class="tick-link" href="#tick-4">4</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/shotsFired</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>2</pre></td>
+        <td><pre>1</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="4"
+        data-scope="state"
+        data-search="/state/shots/1 removed state"
+      >
+        <td><a class="tick-link" href="#tick-4">4</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/shots/1</code></td>
+        <td><span class="kind kind-removed">removed</span></td>
+        <td><pre>{
+  &quot;heading&quot;: 0.12,
+  &quot;id&quot;: &quot;shot-1&quot;,
+  &quot;life&quot;: 6,
+  &quot;x&quot;: 6.70480227634155,
+  &quot;y&quot;: 0.7523912228108582
+}</pre></td>
+        <td><pre>—</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="5"
+        data-scope="state"
+        data-search="/state/ship/cooldown changed state"
+      >
+        <td><a class="tick-link" href="#tick-5">5</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/cooldown</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>1</pre></td>
+        <td><pre>0</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="5"
+        data-scope="state"
+        data-search="/state/ship/shotsfired changed state"
+      >
+        <td><a class="tick-link" href="#tick-5">5</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/shotsFired</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>2</pre></td>
+        <td><pre>1</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="5"
+        data-scope="state"
+        data-search="/state/shots/1 removed state"
+      >
+        <td><a class="tick-link" href="#tick-5">5</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/shots/1</code></td>
+        <td><span class="kind kind-removed">removed</span></td>
+        <td><pre>{
+  &quot;heading&quot;: 0.12,
+  &quot;id&quot;: &quot;shot-1&quot;,
+  &quot;life&quot;: 5,
+  &quot;x&quot;: 9.683228183903148,
+  &quot;y&quot;: 1.1115278446776165
+}</pre></td>
+        <td><pre>—</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="6"
+        data-scope="state"
+        data-search="/state/ship/shotsfired changed state"
+      >
+        <td><a class="tick-link" href="#tick-6">6</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/shotsFired</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>2</pre></td>
+        <td><pre>1</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="6"
+        data-scope="state"
+        data-search="/state/shots/1 removed state"
+      >
+        <td><a class="tick-link" href="#tick-6">6</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/shots/1</code></td>
+        <td><span class="kind kind-removed">removed</span></td>
+        <td><pre>{
+  &quot;heading&quot;: 0.12,
+  &quot;id&quot;: &quot;shot-1&quot;,
+  &quot;life&quot;: 4,
+  &quot;x&quot;: 12.661654091464747,
+  &quot;y&quot;: 1.4706644665443744
+}</pre></td>
+        <td><pre>—</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="7"
+        data-scope="state"
+        data-search="/state/ship/shotsfired changed state"
+      >
+        <td><a class="tick-link" href="#tick-7">7</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/shotsFired</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>2</pre></td>
+        <td><pre>1</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="7"
+        data-scope="state"
+        data-search="/state/shots/0 removed state"
+      >
+        <td><a class="tick-link" href="#tick-7">7</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/shots/0</code></td>
+        <td><span class="kind kind-removed">removed</span></td>
+        <td><pre>{
+  &quot;heading&quot;: 0.12,
+  &quot;id&quot;: &quot;shot-1&quot;,
+  &quot;life&quot;: 3,
+  &quot;x&quot;: 15.640079999026346,
+  &quot;y&quot;: 1.8298010884111324
+}</pre></td>
+        <td><pre>—</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="8"
+        data-scope="state"
+        data-search="/state/ship/shotsfired changed state"
+      >
+        <td><a class="tick-link" href="#tick-8">8</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/shotsFired</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>2</pre></td>
+        <td><pre>1</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="8"
+        data-scope="state"
+        data-search="/state/shots/0 removed state"
+      >
+        <td><a class="tick-link" href="#tick-8">8</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/shots/0</code></td>
+        <td><span class="kind kind-removed">removed</span></td>
+        <td><pre>{
+  &quot;heading&quot;: 0.12,
+  &quot;id&quot;: &quot;shot-1&quot;,
+  &quot;life&quot;: 2,
+  &quot;x&quot;: 18.618505906587945,
+  &quot;y&quot;: 2.1889377102778904
+}</pre></td>
+        <td><pre>—</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="9"
+        data-scope="state"
+        data-search="/state/ship/shotsfired changed state"
+      >
+        <td><a class="tick-link" href="#tick-9">9</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/shotsFired</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>2</pre></td>
+        <td><pre>1</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="9"
+        data-scope="state"
+        data-search="/state/shots/0 removed state"
+      >
+        <td><a class="tick-link" href="#tick-9">9</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/shots/0</code></td>
+        <td><span class="kind kind-removed">removed</span></td>
+        <td><pre>{
+  &quot;heading&quot;: 0.12,
+  &quot;id&quot;: &quot;shot-1&quot;,
+  &quot;life&quot;: 1,
+  &quot;x&quot;: 21.596931814149542,
+  &quot;y&quot;: 2.5480743321446484
+}</pre></td>
+        <td><pre>—</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="10"
+        data-scope="state"
+        data-search="/state/ship/shotsfired changed state"
+      >
+        <td><a class="tick-link" href="#tick-10">10</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/shotsFired</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>2</pre></td>
+        <td><pre>1</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="11"
+        data-scope="state"
+        data-search="/state/ship/shotsfired changed state"
+      >
+        <td><a class="tick-link" href="#tick-11">11</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/shotsFired</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>2</pre></td>
+        <td><pre>1</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="12"
+        data-scope="state"
+        data-search="/state/ship/shotsfired changed state"
+      >
+        <td><a class="tick-link" href="#tick-12">12</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/shotsFired</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>2</pre></td>
+        <td><pre>1</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="13"
+        data-scope="state"
+        data-search="/state/ship/shotsfired changed state"
+      >
+        <td><a class="tick-link" href="#tick-13">13</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/shotsFired</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>2</pre></td>
+        <td><pre>1</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="14"
+        data-scope="state"
+        data-search="/state/ship/shotsfired changed state"
+      >
+        <td><a class="tick-link" href="#tick-14">14</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/shotsFired</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>2</pre></td>
+        <td><pre>1</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="15"
+        data-scope="state"
+        data-search="/state/ship/shotsfired changed state"
+      >
+        <td><a class="tick-link" href="#tick-15">15</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/shotsFired</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>2</pre></td>
+        <td><pre>1</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="16"
+        data-scope="state"
+        data-search="/state/ship/shotsfired changed state"
+      >
+        <td><a class="tick-link" href="#tick-16">16</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/shotsFired</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>2</pre></td>
+        <td><pre>1</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="17"
+        data-scope="state"
+        data-search="/state/ship/shotsfired changed state"
+      >
+        <td><a class="tick-link" href="#tick-17">17</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/shotsFired</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>2</pre></td>
+        <td><pre>1</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="18"
+        data-scope="state"
+        data-search="/state/ship/shotsfired changed state"
+      >
+        <td><a class="tick-link" href="#tick-18">18</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/shotsFired</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>2</pre></td>
+        <td><pre>1</pre></td>
+      </tr>
+      <tr
+        data-diff-row
+        data-tick="19"
+        data-scope="state"
+        data-search="/state/ship/shotsfired changed state"
+      >
+        <td><a class="tick-link" href="#tick-19">19</a></td>
+        <td><span class="scope scope-state">state</span></td>
+        <td><code>/state/ship/shotsFired</code></td>
+        <td><span class="kind kind-changed">changed</span></td>
+        <td><pre>2</pre></td>
+        <td><pre>1</pre></td>
+      </tr></tbody>
+      </table>
+    </section>
+
+    <div class="section-heading">
+      <div><p class="eyebrow">Policy</p><h2>Comparison settings</h2></div>
+    </div>
+    <section class="panel">
+    <dl class="policy-grid">
+      <div><dt>Ignored paths</dt><dd>none</dd></div>
+      <div><dt>Default tolerance</dt><dd><code>0 abs / 0 rel</code></dd></div>
+      <div><dt>Path tolerances</dt><dd>0</dd></div>
+      <div><dt>Diff cap</dt><dd>100 / scope</dd></div>
+    </dl></section>
+
+    <footer>
+      <span>Desync Lens comparison format v1</span>
+      <span>Generated 2026-07-28T00:00:00.000Z</span>
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const query = document.querySelector("#path-filter");
+      const scope = document.querySelector("#scope-filter");
+      const rows = [...document.querySelectorAll("[data-diff-row]")];
+      const apply = () => {
+        const needle = query.value.trim().toLowerCase();
+        const selectedScope = scope.value;
+        for (const row of rows) {
+          const searchMatch = needle === "" || row.dataset.search.includes(needle);
+          const scopeMatch = selectedScope === "all" || row.dataset.scope === selectedScope;
+          row.hidden = !(searchMatch && scopeMatch);
+        }
+      };
+      query.addEventListener("input", apply);
+      scope.addEventListener("change", apply);
+    })();
+  </script>
+</body>
+</html>
