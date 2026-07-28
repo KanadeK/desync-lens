@@ -27,7 +27,7 @@ inputs:
     default: "true"
 outputs:
   match:
-    description: "true" when all compared replay data matches.
+    description: '"true" when all compared replay data matches.'
   first-divergence-tick:
     description: First divergent tick, or empty when synchronized.
   difference-count:
