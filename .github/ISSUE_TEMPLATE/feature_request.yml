@@ -1,0 +1,26 @@
+name: Feature request
+description: Propose a focused replay-forensics capability.
+title: "[feature] "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Game-development problem
+      description: Describe the current failure or manual workflow, not only a proposed UI.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Example evidence and expected result
+      description: Show the smallest replay/adapter shape that demonstrates the need.
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: Suggested scope and non-goals
+    validations:
+      required: true

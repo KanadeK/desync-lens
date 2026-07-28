@@ -1,0 +1,61 @@
+name: Reproducible bug
+description: Report a Desync Lens defect with compact, non-sensitive evidence.
+title: "[bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not upload proprietary replay state or player data. Reduce the case first when possible.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: command
+    attributes:
+      label: Failing command
+      options:
+        - capture
+        - compare
+        - verify
+        - minimize
+        - demo
+        - GitHub Action
+        - library API
+    validations:
+      required: true
+  - type: textarea
+    id: command_output
+    attributes:
+      label: Exact command, exit code, and output
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Minimal adapter, input, or replay evidence
+      description: Link to a repository or paste a compact non-sensitive fixture.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Windows 11, Node 24.18.0
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Preflight
+      options:
+        - label: I ran `desync-lens verify` on every attached replay.
+          required: true
+        - label: I removed proprietary state, credentials, and player data.
+          required: true
