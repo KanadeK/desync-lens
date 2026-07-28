@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "name": "asteroid-patrol-seed-404",
+    "scenario": "Fire again on the exact tick the weapon cooldown expires"
+  },
+  "inputs": [
+    { "turn": 0, "thrust": 1, "fire": true },
+    { "turn": 0, "thrust": 1, "fire": false },
+    { "turn": 1, "thrust": 0, "fire": false },
+    { "turn": 0, "thrust": 0, "fire": true },
+    { "turn": -1, "thrust": 1, "fire": false },
+    { "turn": 0, "thrust": 1, "fire": false },
+    { "turn": 0, "thrust": 0, "fire": false },
+    { "turn": 1, "thrust": 0, "fire": false },
+    { "turn": 0, "thrust": 1, "fire": false },
+    { "turn": -1, "thrust": 0, "fire": false },
+    { "turn": 0, "thrust": 1, "fire": false },
+    { "turn": 0, "thrust": 0, "fire": false },
+    { "turn": 1, "thrust": 0, "fire": false },
+    { "turn": 0, "thrust": 1, "fire": false },
+    { "turn": 0, "thrust": 1, "fire": false },
+    { "turn": -1, "thrust": 0, "fire": false },
+    { "turn": 0, "thrust": 0, "fire": false },
+    { "turn": 0, "thrust": 1, "fire": false },
+    { "turn": 1, "thrust": 0, "fire": false },
+    { "turn": 0, "thrust": 0, "fire": false }
+  ]
+}

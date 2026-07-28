@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kanadek.github.io/desync-lens/schemas/config.schema.json",
+  "title": "Desync Lens comparison policy",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ignore": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^/"
+      }
+    },
+    "numericTolerance": {
+      "$ref": "#/$defs/tolerance"
+    },
+    "tolerances": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pathTolerance"
+      }
+    },
+    "maxDiffsPerScope": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "maxDivergentTicks": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "$defs": {
+    "tolerance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "absolute": {
+          "type": "number",
+          "minimum": 0
+        },
+        "relative": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "pathTolerance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "absolute": {
+          "type": "number",
+          "minimum": 0
+        },
+        "relative": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

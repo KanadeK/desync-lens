@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kanadek.github.io/desync-lens/schemas/replay.schema.json",
+  "title": "Desync Lens Replay",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "meta",
+    "initial",
+    "frames",
+    "finalHash"
+  ],
+  "properties": {
+    "format": {
+      "const": "desync-lens/replay@1"
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "name",
+        "seed",
+        "adapter",
+        "createdAt"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seed": {},
+        "adapter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "createdAt": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "initial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "hash"
+      ],
+      "properties": {
+        "state": {},
+        "hash": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/frame"
+      }
+    },
+    "finalHash": {
+      "$ref": "#/$defs/hash"
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tick",
+        "input",
+        "state",
+        "events",
+        "previousHash",
+        "hash"
+      ],
+      "properties": {
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "input": {},
+        "state": {},
+        "events": {
+          "type": "array"
+        },
+        "previousHash": {
+          "$ref": "#/$defs/hash"
+        },
+        "hash": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    }
+  }
+}

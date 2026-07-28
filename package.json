@@ -1,0 +1,68 @@
+{
+  "name": "desync-lens",
+  "version": "0.1.0",
+  "description": "Engine-agnostic deterministic replay forensics for games: capture, diff, minimize, and report the first desync.",
+  "type": "module",
+  "license": "MIT",
+  "author": "KanadeK <121669563+KanadeK@users.noreply.github.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KanadeK/desync-lens.git"
+  },
+  "homepage": "https://kanadek.github.io/desync-lens/",
+  "bugs": {
+    "url": "https://github.com/KanadeK/desync-lens/issues"
+  },
+  "keywords": [
+    "game-development",
+    "deterministic-replay",
+    "desync",
+    "debugging",
+    "testing",
+    "gamedev",
+    "replay",
+    "regression-testing"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "desync-lens": "./bin/desync-lens.js"
+  },
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "action.yml",
+    "bin/",
+    "examples/asteroid-patrol/",
+    "schemas/",
+    "src/",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "benchmark": "node scripts/benchmark.mjs",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-lines=90 --test-coverage-functions=90 --test-coverage-branches=85",
+    "demo": "node scripts/generate-demo.mjs",
+    "format": "node scripts/format.mjs",
+    "lint": "node scripts/lint.mjs",
+    "package": "node scripts/package.mjs",
+    "release-check": "node scripts/release-check.mjs",
+    "secret-scan": "node scripts/secret-scan.mjs",
+    "test": "node --test --test-reporter=spec",
+    "verify": "node scripts/verify.mjs"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
