@@ -17,6 +17,7 @@ const ACTION_ENV_KEYS = [
   "INPUT_REPORT",
   "INPUT_JSON_REPORT",
   "INPUT_FAIL_ON_DESYNC",
+  "INPUT_FAIL-ON-DESYNC",
   "GITHUB_OUTPUT",
   "GITHUB_STEP_SUMMARY",
 ];
@@ -44,7 +45,7 @@ test("GitHub Action writes outputs, summary, JSON, and HTML reports", async () =
     process.env.INPUT_CANDIDATE = join(directory, "candidate.replay.json");
     process.env.INPUT_REPORT = join(directory, "action-report.html");
     process.env.INPUT_JSON_REPORT = join(directory, "action-report.json");
-    process.env.INPUT_FAIL_ON_DESYNC = "false";
+    process.env["INPUT_FAIL-ON-DESYNC"] = "false";
     process.env.GITHUB_OUTPUT = join(directory, "github-output.txt");
     process.env.GITHUB_STEP_SUMMARY = join(directory, "summary.md");
 
@@ -59,6 +60,7 @@ test("GitHub Action writes outputs, summary, JSON, and HTML reports", async () =
       false,
     );
 
+    delete process.env["INPUT_FAIL-ON-DESYNC"];
     process.env.INPUT_FAIL_ON_DESYNC = "true";
     assert.equal(await runAction(), 2);
   } finally {

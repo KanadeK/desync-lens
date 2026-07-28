@@ -9,8 +9,12 @@ import { writeJson, writeText } from "./io.js";
 import { generateHtmlReport } from "./report.js";
 
 function input(name, fallback = "") {
-  const key = `INPUT_${name.toUpperCase().replaceAll("-", "_")}`;
-  const value = process.env[key];
+  const uppercaseName = name.toUpperCase();
+  const normalizedKey = `INPUT_${uppercaseName.replaceAll("-", "_")}`;
+  const literalKey = `INPUT_${uppercaseName}`;
+  // GitHub preserves hyphens in action input environment variable names.
+  // Accept the underscore form too so direct Node integrations stay ergonomic.
+  const value = process.env[literalKey] ?? process.env[normalizedKey];
   return value === undefined || value === "" ? fallback : value;
 }
 
