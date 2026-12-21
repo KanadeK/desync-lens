@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Engine-agnostic deterministic replay forensics for games: capture, diff, minimize, and report the first desync.",
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "KanadeK <121669563+KanadeK@users.noreply.github.com>",
   "repository": {
     "type": "git",
